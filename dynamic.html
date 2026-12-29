@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make this DYNAMIC — Raza Rent-a-Car</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="index.html">Raza Rent-a-Car</a>
+<nav class="nav"><a class="btn btn-primary" href="app.html">Back to the app</a></nav></div></header>
+<section class="hero wrap"><p class="kicker">Next step</p><h1>Do you want to make this DYNAMIC?</h1>
+<p>Right now every record — cars, bookings, invoices, everything — lives only in <strong>this browser</strong>, in localStorage. Clear the browser data and it is gone. Only you can see it, and there are no real logins.</p></section>
+<section class="section wrap"><div class="card">
+<h2 style="font-family:var(--font-head)">The upgrade: Python + PostgreSQL</h2>
+<p style="margin:.6rem 0 1rem">The next version moves the data to a real server so many people can use it at the same time, with real logins and roles.</p>
+<ul class="checks">
+<li><strong>Backend:</strong> a Python (Flask) server with a REST API replacing the localStorage layer — only <code>js/data.js</code> needs to change, because every screen already talks to it.</li>
+<li><strong>Database:</strong> PostgreSQL tables for all 28 modules, with foreign keys between cars, bookings, agreements and invoices.</li>
+<li><strong>Real logins:</strong> hashed passwords (bcrypt), sessions, and the four roles enforced on the server — Owner, Booking Agent, Driver, Customer.</li>
+<li><strong>Live server:</strong> the app runs on a real domain so staff and customers use it from anywhere, on any device.</li>
+<li><strong>Safety:</strong> server-side validation, backups, and the audit log written on the server where nobody can edit it.</li>
+</ul>
+<p style="margin-top:.8rem"><strong>Upgrade steps, in order:</strong></p>
+<ol style="margin:.5rem 0 0 1.2rem;line-height:1.9">
+<li>Set up PostgreSQL and create the database schema for all modules.</li>
+<li>Build the Flask API with the same list / get / create / update / cancel operations.</li>
+<li>Point <code>js/data.js</code> at the API instead of localStorage (the screens stay unchanged).</li>
+<li>Add real registration and login with hashed passwords and role permissions.</li>
+<li>Deploy to a live server with HTTPS and set up automatic database backups.</li>
+</ol>
+</div></section>
+<footer class="site-foot"><div class="wrap"><span>© <span id="yr"></span> Raza Rent-a-Car — demo.</span><span><a href="app.html">Back to app</a></span></div></footer>
+<script src="js/public.js"></script>
+</body></html>

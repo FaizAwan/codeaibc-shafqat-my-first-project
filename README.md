@@ -1,2 +1,5 @@
-# codeaibc-shafqat-my-first-project
-My first project by shafqat Ali
+# My first project
+
+Built by **shafqat Ali** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/shafqat/my-first-project/

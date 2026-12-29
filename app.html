@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App — Raza Rent-a-Car (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle menu">☰ Menu</button>
+      <h1 id="main-title" style="font-family:var(--font-head);font-size:1.2rem">Dashboard</h1>
+      <span class="who">Signed in as <strong id="role">Owner</strong> (demo)</span>
+      <a class="btn btn-sm" href="dynamic.html">Do you want to make this DYNAMIC?</a>
+    </header>
+    <main class="content" id="view" aria-live="polite"></main>
+  </div>
+</div>
+<div class="overlay" id="overlay"><div class="modal" id="modal-body" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — Raza Rent-a-Car (Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="index.html">Raza Rent-a-Car</a></div></header>
+<section class="section wrap">
+<h1 style="font-family:var(--font-head)">Login (demo)</h1>
+<p class="notice" style="max-width:520px;margin:.8rem 0 1.2rem">This is a demo. Any email and password will open the app — never enter a real password. There is no server.</p>
+<form class="form" id="lf" novalidate>
+  <div><label for="em">Email *</label><input id="em" type="email" required><div class="err" id="e-em"></div></div>
+  <div><label for="pw">Password (anything, demo only) *</label><input id="pw" type="password" required><div class="err" id="e-pw"></div></div>
+  <div><label for="role">Sign in as (role switcher)</label>
+    <select id="role"><option>Owner</option><option>Booking Agent</option><option>Driver</option><option>Customer</option></select></div>
+  <button class="btn btn-primary" type="submit">Enter the app</button>
+  <p>New here? <a href="signup.html">Sign up</a></p>
+</form></section>
+<script src="js/public.js"></script>
+<script>
+document.getElementById("lf").addEventListener("submit", e => {
+  e.preventDefault();
+  const em = document.getElementById("em"), pw = document.getElementById("pw");
+  let ok = true;
+  document.getElementById("e-em").textContent = /^\S+@\S+\.\S+$/.test(em.value) ? "" : (ok = false, "Enter a valid email.");
+  document.getElementById("e-pw").textContent = pw.value ? "" : (ok = false, "Password is required (anything works).");
+  if(!ok) return;
+  localStorage.setItem("crs_role", document.getElementById("role").value);
+  location.href = "app.html";
+});
+</script>
+</body></html>

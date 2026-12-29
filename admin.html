@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Admin — Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="index.html">Raza Rent-a-Car</a>
+<nav class="nav"><a href="app.html">Tenant app</a><a class="btn btn-primary" href="login.html">Switch role</a></nav></div></header>
+<section class="hero wrap"><p class="kicker">Super Admin panel (demo)</p><h1>Platform overview.</h1>
+<p>This screen shows what a platform owner would see across all tenants. It reads the same demo data — nothing here is a real subscription.</p></section>
+<section class="section wrap" id="panel"></section>
+<footer class="site-foot"><div class="wrap"><span>© <span id="yr"></span> Demo — no real billing.</span><span><a href="pricing.html">Plans</a></span></div></footer>
+<script src="js/data.js"></script><script src="js/public.js"></script>
+<script>
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tenants = DB.list("tenants"), subs = DB.list("subscriptions");
+const mrr = subs.filter(s => s.status === "active").reduce((sum, s) => {
+  const p = DB.get("plans", s.planId); return sum + Number(p ? p.pricePkr : 0); }, 0);
+document.getElementById("panel").innerHTML =
+  '<div class="grid" style="margin-bottom:1.2rem">' +
+  [["Tenants", tenants.length], ["Active subscriptions", subs.filter(s => s.status === "active").length], ["Monthly recurring revenue", "PKR " + mrr.toLocaleString()]]
+  .map(x => '<div class="card"><h3>' + esc(x[0]) + '</h3><p class="price">' + esc(x[1]) + "</p></div>").join("") + "</div>" +
+  '<div class="card"><h3>Tenants</h3><table style="min-width:0"><thead><tr><th>Company</th><th>Owner</th><th>Plan</th><th>Status</th></tr></thead><tbody>' +
+  tenants.map(t => { const p = DB.get("plans", t.planId); return "<tr><td>" + esc(t.name) + "</td><td>" + esc(t.ownerEmail) + "</td><td>" + esc(p ? p.name : "—") + "</td><td>" + esc(t.status) + "</td></tr>"; }).join("") +
+  "</tbody></table></div>";
+</script>
+</body></html>

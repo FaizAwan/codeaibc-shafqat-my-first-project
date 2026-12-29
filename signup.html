@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — Raza Rent-a-Car (Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="index.html">Raza Rent-a-Car</a></div></header>
+<section class="section wrap">
+<h1 style="font-family:var(--font-head)">Sign up (demo)</h1>
+<p class="notice" style="max-width:520px;margin:.8rem 0 1.2rem">Demo only — no real account is created and no password is stored or collected.</p>
+<form class="form" id="sf" novalidate>
+  <div><label for="c">Company name *</label><input id="c" required><div class="err" id="e-c"></div></div>
+  <div><label for="e">Email *</label><input id="e" type="email" required><div class="err" id="e-e"></div></div>
+  <div><label for="p">Plan</label><select id="p"><option>Starter — PKR 6,000/month</option><option>Business — PKR 12,000/month</option><option>Enterprise — PKR 25,000/month</option></select></div>
+  <button class="btn btn-primary" type="submit">Create demo workspace</button>
+</form></section>
+<script src="js/public.js"></script>
+<script>
+document.getElementById("p").value = (new URLSearchParams(location.search).get("plan") || "Starter") + " — PKR " +
+  ({Starter:6000, Business:12000, Enterprise:25000}[new URLSearchParams(location.search).get("plan")] || 6000).toLocaleString() + "/month";
+document.getElementById("sf").addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true;
+  const c = document.getElementById("c"), em = document.getElementById("e");
+  document.getElementById("e-c").textContent = c.value.trim() ? "" : (ok = false, "Company name is required.");
+  document.getElementById("e-e").textContent = /^\S+@\S+\.\S+$/.test(em.value) ? "" : (ok = false, "Enter a valid email.");
+  if(ok) location.href = "app.html";
+});
+</script>
+</body></html>
